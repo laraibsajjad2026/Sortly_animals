@@ -1,0 +1,6 @@
+{
+  "name": "Sortly",
+  "description": "A minimal AI image library that organizes uploaded photography into Pets, Birds, Ocean Animals, and Other with local IndexedDB storage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

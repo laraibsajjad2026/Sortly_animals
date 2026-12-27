@@ -1,0 +1,356 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-canvas: #F3F5F0;
+  --color-surface: #FFFFFF;
+  --color-subtle: #E8EDE4;
+  --color-line: #DCE2D8;
+  --color-line-strong: #C3CEC0;
+
+  --color-forest: #163026;
+  --color-forest-mid: #1F4A3A;
+  --color-forest-soft: #E9F0EC;
+  --color-moss: #3B6B54;
+  --color-amber: #B97A2B;
+  --color-amber-soft: #FAF2E5;
+  --color-ocean: #1B5E63;
+  --color-ink: #14211B;
+  --color-ink-secondary: #485950;
+  --color-ink-muted: #6C7D73;
+  --color-danger: #9B3028;
+  --color-danger-soft: #FBF1F0;
+  --color-danger-line: #EAC8C5;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  button,
+  a,
+  input {
+    &:focus-visible {
+      outline: 2px solid var(--color-forest-mid);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* ---- Forest Sanctuary Animations (compositor-only) ---- */
+
+@keyframes canopy-breathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.055);
+  }
+}
+
+@keyframes leaf-drift-1 {
+  0% {
+    transform: translate3d(-10px, -18px, 0) rotate(-18deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(42px, 95px, 0) rotate(28deg);
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(96px, 230px, 0) rotate(72deg);
+    opacity: 0;
+  }
+}
+
+@keyframes leaf-drift-2 {
+  0% {
+    transform: translate3d(18px, -16px, 0) rotate(12deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.65;
+  }
+  55% {
+    transform: translate3d(-34px, 110px, 0) rotate(-32deg);
+    opacity: 0.48;
+  }
+  100% {
+    transform: translate3d(-78px, 240px, 0) rotate(-68deg);
+    opacity: 0;
+  }
+}
+
+@keyframes firefly-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.85);
+    opacity: 0.18;
+  }
+  45% {
+    transform: translate3d(10px, -18px, 0) scale(1.18);
+    opacity: 0.85;
+  }
+  75% {
+    transform: translate3d(-6px, -8px, 0) scale(0.95);
+    opacity: 0.42;
+  }
+}
+
+@keyframes bird-glide {
+  0% {
+    transform: translate3d(-110px, 14px, 0) scale(0.75);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate3d(180px, -12px, 0) scale(0.82);
+    opacity: 0.65;
+  }
+  88% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(490px, 4px, 0) scale(0.72);
+    opacity: 0;
+  }
+}
+
+@keyframes wing-flap {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.45);
+  }
+}
+
+@keyframes fern-sway {
+  0%, 100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(3.2deg);
+  }
+}
+
+@keyframes forest-shimmer-slide {
+  0% {
+    transform: translateX(-125%);
+  }
+  100% {
+    transform: translateX(225%);
+  }
+}
+
+@keyframes card-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.982);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.968);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drawer-enter {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes toast-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toast-progress {
+  0% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes gentle-bob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes drop-border-breath {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.012);
+  }
+}
+
+.animate-canopy-breathe {
+  animation: canopy-breathe 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-leaf-1 {
+  animation: leaf-drift-1 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-leaf-2 {
+  animation: leaf-drift-2 13.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-firefly {
+  animation: firefly-float 5.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-bird-glide {
+  animation: bird-glide 18s linear infinite;
+  will-change: transform, opacity;
+}
+
+.animate-wing-flap {
+  transform-origin: center;
+  animation: wing-flap 0.85s ease-in-out infinite;
+}
+
+.animate-fern-sway {
+  transform-origin: bottom center;
+  animation: fern-sway 6.5s ease-in-out infinite;
+}
+
+.forest-shimmer-stage {
+  position: relative;
+  overflow: hidden;
+  background-color: #E7EEE6;
+}
+
+.forest-shimmer-wave {
+  position: absolute;
+  inset: 0;
+  width: 52%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.58) 45%,
+    rgba(185, 214, 192, 0.35) 60%,
+    transparent 100%
+  );
+  animation: forest-shimmer-slide 1.65s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+.animate-card-reveal {
+  animation: card-reveal 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-modal-enter {
+  animation: modal-enter 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-drawer-enter {
+  animation: drawer-enter 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-toast-enter {
+  animation: toast-enter 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-toast-progress {
+  transform-origin: left center;
+  animation: toast-progress linear forwards;
+}
+
+.animate-gentle-bob {
+  animation: gentle-bob 3.6s ease-in-out infinite;
+}
+
+.animate-drop-breath {
+  animation: drop-border-breath 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-canopy-breathe,
+  .animate-leaf-1,
+  .animate-leaf-2,
+  .animate-firefly,
+  .animate-bird-glide,
+  .animate-wing-flap,
+  .animate-fern-sway,
+  .forest-shimmer-wave,
+  .animate-card-reveal,
+  .animate-fade-in,
+  .animate-modal-enter,
+  .animate-drawer-enter,
+  .animate-toast-enter,
+  .animate-toast-progress,
+  .animate-gentle-bob,
+  .animate-drop-breath {
+    animation: none !important;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
